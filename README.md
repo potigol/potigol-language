@@ -1,57 +1,91 @@
 # Potigol Language
 
-Potigol language (potigol.github.io)
+Extensão do VS Code para suporte à linguagem Potigol, incluindo destaque de sintaxe, snippets, navegação por símbolos, autocompletar e diagnósticos de erros.
 
-## Features
+## Funcionalidades
 
-- Syntax highlight
-- Sugestões de palavras reservadas, funções, métodos, tipos e constantes.
-- Informações ao passar o mouse sobre termos básicos da linguagem.
-- Navegação para declarações de funções e tipos no arquivo.
-- Diagnósticos de sintaxe usando o analisador do compilador Potigol.
+- Destaque de sintaxe para arquivos `.poti` e `.potigol`
+- Snippets para estruturas comuns da linguagem
+- Sugestões de palavras reservadas, funções, tipos e constantes
+- Informações ao passar o mouse sobre termos básicos
+- Navegação para declarações de tipos e funções
+- Diagnóstico de sintaxe e semântica estática usando o compilador Potigol
 
-## Diagnósticos de sintaxe
+## Requisitos
 
-Instale um JDK 21 ou posterior e baixe o `potigol.jar` da
-[release oficial](https://github.com/potigol/Potigol/releases). Nas configurações
-de usuário do VS Code, defina `potigol.compilerJar` com o caminho absoluto do
-JAR. Se necessário, defina `potigol.javaPath` com o caminho do executável Java
-do JDK. Em ambientes remotos, configure os caminhos no ambiente remoto.
+- VS Code
+- JDK 21 ou superior
+- `potigol.jar` da release oficial do projeto Potigol
 
-Em workspaces confiáveis, a extensão verifica o texto enquanto você digita,
-inclusive alterações não salvas. Ela usa o analisador do JAR **sem executar o
-programa**. Os diagnósticos são apenas sintáticos; não verificam tipos nem
-arquivos importados. Problemas de configuração aparecem na saída **Potigol**.
+## Instalação da extensão
+
+### Via Marketplace do VS Code
+
+Basta abrir o painel de extensões (`Ctrl+Shift+X`), pesquisar por `Potigol Language` e clicar em `Install`.
+
+### Via arquivo VSIX
+
+1. Baixe o arquivo VSIX do projeto.
+2. No VS Code, abra a paleta de comandos.
+3. Use `Extensions: Install from VSIX...`.
+4. Selecione o arquivo `.vsix`.
+
+## Configuração do compilador
+
+Defina as configurações do workspace ou do usuário:
+
+```json
+{
+  "potigol.compilerJar": "/workspaces/potigol-language/potigol.jar",
+  "potigol.javaPath": "java"
+}
+```
+
+No CodeSpace ou em qualquer ambiente local, substitua o caminho do JAR pelo caminho absoluto correto da máquina.
+
+Se o JDK não estiver no `PATH`, configure `potigol.javaPath` com o executável do Java, por exemplo:
+
+```json
+{
+  "potigol.compilerJar": "/opt/potigol/potigol.jar",
+  "potigol.javaPath": "/usr/bin/java"
+}
+```
+
+Em Windows, o formato costuma ser:
+
+```json
+{
+  "potigol.compilerJar": "C:\\potigol\\potigol.jar",
+  "potigol.javaPath": "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe"
+}
+```
+
+## Diagnósticos
+
+A extensão valida o código antes da execução, usando o compilador Potigol para detectar:
+
+- erros de sintaxe
+- erros semânticos, como variável não declarada
+- problemas gerados pelo código transpilado para Scala
+
+Os erros são convertidos para mensagens em Potigol e exibidos no painel de problemas do editor.
 
 ## Navegação por símbolos
 
-Use o painel **Estrutura** ou `Ctrl+Shift+O` para listar funções e tipos e
-ir até suas declarações. A identificação é baseada na sintaxe, sem um
-analisador completo: assinaturas devem estar em uma única linha. Funções sem
-parâmetros nem tipo de retorno são reconhecidas com `def` ou corpo indentado.
+Use o painel de estrutura ou `Ctrl+Shift+O` para listar funções e tipos do arquivo.
 
-## Autocompletar
+## Autocomplete
 
-Em um arquivo Potigol, comece a digitar para ver as sugestões ou use
-`Ctrl+Space` para abri-las manualmente. As sugestões são estáticas: não
-incluem variáveis ou funções definidas no programa.
-
-## Informações ao passar o mouse
-
-Passe o mouse sobre termos como `escreva`, `leia_inteiro`, `se` e `Inteiro`
-para ver uma descrição e um link para a documentação. As informações cobrem
-termos básicos e são baseadas no nome, sem análise de símbolos do programa.
+Em arquivos Potigol, comece a digitar para ver as sugestões. Também é possível abrir o autocomplete manualmente com `Ctrl+Space`.
 
 ## Snippets
-
-Em arquivos `.poti` ou `.potigol`, digite um dos prefixos abaixo e selecione a
-sugestão do snippet. Use Tab para percorrer os campos editáveis.
 
 | Prefixo | Estrutura |
 | --- | --- |
 | `se` | Condicional |
 | `senao` | Condicional com senão |
-| `para` | Repetição em um intervalo |
+| `para` | Repetição em intervalo |
 | `enquanto` | Repetição condicional |
 | `escolha` | Seleção por casos |
 | `funcao` | Função com corpo |
@@ -59,16 +93,22 @@ sugestão do snippet. Use Tab para percorrer os campos editáveis.
 
 ## Release Notes
 
+### 1.4.0
+
+- Diagnóstico semântico estático usando a validação do compilador Potigol.
+- Melhor suporte para detecção de variáveis e outros erros semânticos antes da execução.
+
 ### 1.3.0
 
 - Snippets para estruturas comuns de Potigol.
-- Autocompletar e informações ao passar o mouse sobre termos básicos.
-- Navegação para declarações de funções e tipos.
-- Diagnósticos de sintaxe com o compilador configurado.
+- Autocomplete e hover para termos básicos.
+- Navegação para símbolos.
+- Diagnóstico de sintaxe usando o compilador Potigol configurado.
 
 ### 1.2.2
 
-- Inclusão do suporte a módulos e melhorias no destaque de caracteres, números e operadores.
+- Suporte a módulos.
+- Melhorias no destaque de caracteres, números e operadores.
 
 ### 1.2.1
 
@@ -76,9 +116,9 @@ sugestão do snippet. Use Tab para percorrer os campos editáveis.
 
 ### 1.2.0
 
-- Inclusão do tipo `Caractere`
-- Interpolação de Strings
+- Inclusão do tipo `Caractere`.
+- Interpolação de strings.
 
 ### 1.0.0
 
-First public release
+Primeiro lançamento público.

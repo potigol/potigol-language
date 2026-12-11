@@ -5,7 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+
+## [1.4.0] - 2026-12-11
+
+### Added
+
+- Diagnóstico semântico estático usando a validação do compilador Potigol.
+- Validação de erros antes da execução para detectar variáveis não declaradas e outros problemas semânticos.
+
+### Changed
+
+- A extensão agora usa o pipeline Potigol -> Scala -> compilador para detectar erros semânticos em vez de depender apenas do parser sintático.
 
 ## [1.3.0]
 
