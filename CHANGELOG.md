@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0]
+
+### Added
+
+- Snippets para condicionais, repetição, escolha, funções e tipos.
+- Sugestões de palavras reservadas, funções, métodos, tipos e constantes.
+- Informações ao passar o mouse sobre termos básicos da linguagem.
+- Navegação para declarações de funções e tipos no arquivo.
+- Diagnósticos de sintaxe usando o analisador do compilador Potigol configurado.
+
 ## [1.2.2] - 2026-12-11
 
 ### Added

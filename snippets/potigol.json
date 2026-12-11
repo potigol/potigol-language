@@ -1,0 +1,75 @@
+{
+    "Se": {
+        "prefix": "se",
+        "body": [
+            "se ${1:condição} então",
+            "\t${2:escreva \"Sim\"}",
+            "fim",
+            "$0"
+        ],
+        "description": "Estrutura condicional se"
+    },
+    "Se senão": {
+        "prefix": "senao",
+        "body": [
+            "se ${1:condição} então",
+            "\t${2:escreva \"Sim\"}",
+            "senão",
+            "\t${3:escreva \"Não\"}",
+            "fim",
+            "$0"
+        ],
+        "description": "Estrutura condicional se e senão"
+    },
+    "Para": {
+        "prefix": "para",
+        "body": [
+            "para ${1:i} de ${2:1} até ${3:10} faça",
+            "\t${4:escreva $1}",
+            "fim",
+            "$0"
+        ],
+        "description": "Repetição para em um intervalo"
+    },
+    "Enquanto": {
+        "prefix": "enquanto",
+        "body": [
+            "enquanto ${1:condição} faça",
+            "\t${2:escreva \"Repetindo\"}",
+            "fim",
+            "$0"
+        ],
+        "description": "Repetição enquanto uma condição for verdadeira"
+    },
+    "Escolha": {
+        "prefix": "escolha",
+        "body": [
+            "escolha ${1:valor}",
+            "\tcaso ${2:1} => ${3:escreva \"Um\"}",
+            "\tcaso _ => ${4:escreva \"Outro valor\"}",
+            "fim",
+            "$0"
+        ],
+        "description": "Seleção por casos"
+    },
+    "Função": {
+        "prefix": "funcao",
+        "body": [
+            "${1:nome}(${2:x: Inteiro})",
+            "\t${3:x}",
+            "fim",
+            "$0"
+        ],
+        "description": "Declaração de função com corpo"
+    },
+    "Tipo": {
+        "prefix": "tipo",
+        "body": [
+            "tipo ${1:Nome}",
+            "\t${2:atributo: Inteiro}",
+            "fim",
+            "$0"
+        ],
+        "description": "Declaração de tipo"
+    }
+}

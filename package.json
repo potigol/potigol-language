@@ -3,7 +3,11 @@
     "displayName": "Potigol Language",
     "publisher": "potigol",
     "description": "Syntax highlighting for Potigol language",
-    "version": "1.2.2",
+    "version": "1.3.0",
+    "main": "./extension.js",
+    "activationEvents": [
+        "onLanguage:potigol"
+    ],
     "repository": "https://github.com/potigol/potigol-language",
     "engines": {
         "vscode": "^1.55.0"
@@ -12,6 +16,23 @@
         "Programming Languages"
     ],
     "contributes": {
+        "configuration": {
+            "title": "Potigol",
+            "properties": {
+                "potigol.compilerJar": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "machine",
+                    "description": "Caminho absoluto para o potigol.jar usado nos diagnósticos de sintaxe."
+                },
+                "potigol.javaPath": {
+                    "type": "string",
+                    "default": "java",
+                    "scope": "machine",
+                    "description": "Executável Java do JDK usado para verificar a sintaxe."
+                }
+            }
+        },
         "languages": [
             {
                 "id": "potigol",
@@ -31,6 +52,12 @@
                 "language": "potigol",
                 "scopeName": "source.potigol",
                 "path": "./syntaxes/potigol.tmLanguage.json"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "potigol",
+                "path": "./snippets/potigol.json"
             }
         ]
     },
