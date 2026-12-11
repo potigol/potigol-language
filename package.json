@@ -3,7 +3,7 @@
     "displayName": "Potigol Language",
     "publisher": "potigol",
     "description": "Syntax highlighting for Potigol language",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "main": "./extension.js",
     "activationEvents": [
         "onLanguage:potigol"

@@ -1,5 +1,7 @@
 {
     "files.watcherExclude": {
         "**/target/**": true
-    }
+    },
+    "potigol.compilerJar": "/workspaces/potigol-language/potigol.jar",
+    "potigol.javaPath": "java"
 }

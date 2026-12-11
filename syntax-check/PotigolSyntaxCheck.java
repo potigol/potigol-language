@@ -54,24 +54,17 @@ public class PotigolSyntaxCheck {
         return 1;
     }
 
-    private static int parseColumn(String message) {
-        Matcher matcher = Pattern.compile("(?i)\\bcolumn\\s+(\\d+)\\b").matcher(message);
-        if (matcher.find()) {
-            return Integer.parseInt(matcher.group(1));
+    private static int mapGeneratedLineToPotigol(String generated, int generatedLine) {
+        String[] lines = generated.split("\\R", -1);
+        int currentPotigolLine = 1;
+        Pattern marker = Pattern.compile("/\\*Codigo:\\s*(\\d+)\\s*\\*/");
+        for (int i = 0; i < lines.length && i + 1 < generatedLine; i++) {
+            Matcher matcher = marker.matcher(lines[i]);
+            if (matcher.find()) {
+                currentPotigolLine = Integer.parseInt(matcher.group(1));
+            }
         }
-        return 0;
-    }
-
-    private static int parseLength(String message) {
-        Matcher matcher = Pattern.compile("(?i)\\bvalue\\s+([A-Za-z_][A-Za-z0-9_]*)\\b").matcher(message);
-        if (matcher.find()) {
-            return matcher.group(1).length();
-        }
-        matcher = Pattern.compile("(?i)\\b[A-Za-z_][A-Za-z0-9_]*\\b").matcher(message);
-        if (matcher.find()) {
-            return matcher.group(0).length();
-        }
-        return 1;
+        return currentPotigolLine;
     }
 
     private static void validateSemantic(String text) throws Exception {
@@ -94,7 +87,9 @@ public class PotigolSyntaxCheck {
         Object failure = failed.getClass().getMethod("get").invoke(failed);
         String rawMessage = failure.toString();
         String translated = translateCompilerError(rawMessage);
-        report(parseLine(rawMessage), parseColumn(rawMessage), parseLength(rawMessage), translated);
+        int generatedLine = parseLine(rawMessage);
+        int potigolLine = mapGeneratedLineToPotigol(generated, generatedLine);
+        report(potigolLine, 0, 1, translated);
     }
 
     public static void main(String[] args) throws Exception {
