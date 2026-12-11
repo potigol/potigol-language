@@ -26,7 +26,7 @@
         ["'", "'"]
     ],
     "indentationRules": {
-        "increaseIndentPattern": "^.*(faca|faça|entao|então|senão|senao|senãose|senaose|escolha|gere|tipo).*$|^.*\\([^)]*$|^.*\\=\\s*$",
-        "decreaseIndentPattern": "^\\s*(fim|senão|senao|senaose|senãose|\\)).*$"
+        "increaseIndentPattern": "^.*(faca|faça|entao|então|senãose|senaose|escolha|gere|tipo|m[óo]dulo).*$|^.*\\([^)]*$|^.*\\[[^\\]]*$|^.*\\{[^}]*$|^.*=\\s*$",
+        "decreaseIndentPattern": "^\\s*(fim|senão|senao|[\\)\\]\\}]).*$"
       }
     }

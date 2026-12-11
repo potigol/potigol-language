@@ -12,6 +12,9 @@
 			"include": "#functions"
 		},
 		{
+			"include": "#characters"
+		},
+		{
 			"include": "#comments"
 		},
 		{
@@ -22,6 +25,9 @@
 		},
 		{
 			"include": "#types"
+		},
+		{
+			"include": "#numbers"
 		},
 		{
 			"include": "#arithmetic"
@@ -37,13 +43,13 @@
 		"keywords": {
 			"patterns": [{
 				"name": "keyword.control.potigol",
-				"match": "\\b(se|sen[ãa]o|fim|ent[ãa]o|sen[ãa]ose|enquanto|fa[çc]a|para|de|em|at[ée]|gere|tipo|abstrato|retorne|escolha|caso|var|def|val|escreva|imprima|passo)\\b"
+				"match": "\\b(se|sen[ãa]o|fim|ent[ãa]o|sen[ãa]ose|enquanto|fa[çc]a|para|de|em|at[ée]|gere|tipo|m[óo]dulo|use|abstrato|retorne|escolha|caso|var|def|val|escreva|imprima|passo)\\b"
 			}]
 		},
 		"functions": {
 			"patterns": [{
 				"name": "keyword.function.potigol",
-				"match": "\\b(leia_texto|leia_numero|leia_inteiro|leia_real|leia_inteiros|leia_textos|leia_reais|inteiro|arredonde|texto|formato|real|tamanho|posi[çc][ãa]o|cont[ée]m|mai[úu]sculomin[úu]sculo|inverta|divida|cabe[çc]a|primeiro|cauda|[úu]ltimo|pegue|descarte|selecione|descarte_enquanto|pegue_enquanto|ordene|junte|remova|insira|imut[áa]vel|mut[áa]vel|mapeie|injete|PI|sen|cos|tg|arcsen|arccos|arctg|abs|raiz|log|log10|segundo|terceiro|quarto|quinto|sexto)\\b"
+				"match": "\\b(leia_texto|leia_numero|leia_inteiro|leia_real|leia_inteiros|leia_textos|leia_reais|inteiro|arredonde|texto|formato|real|tamanho|posi[çc][ãa]o|cont[ée]m|mai[úu]sculo|min[úu]sculo|inverta|divida|cabe[çc]a|primeiro|cauda|[úu]ltimo|pegue|descarte|selecione|descarte_enquanto|pegue_enquanto|ordene|junte|remova|insira|imut[áa]vel|mut[áa]vel|mapeie|injete|PI|sen|cos|tg|arcsen|arccos|arctg|abs|raiz|log|log10|segundo|terceiro|quarto|quinto|sexto)\\b"
 			}]
 		},
 		"constants": {
@@ -69,22 +75,33 @@
 			"begin": "#",
 			"end": "\\n"
 		},
+		"characters": {
+			"name": "string.quoted.single.character.potigol",
+			"match": "'[^\\r\\n]'"
+		},
+		"numbers": {
+			"name": "constant.numeric.potigol",
+			"match": "(?<![\\p{L}\\p{M}\\p{N}_.])(?:\\d+\\.\\d+|\\.\\d+|\\d+)(?![\\p{L}\\p{M}\\p{N}_])"
+		},
 		"arithmetic": {
 			"patterns": [{
 				"name": "keyword.operator.arithmetic.potigol",
-				"match": "\\b(\\+|\\-|\\*|/|mod|div|::)\\b"
+				"match": "\\+|-|\\*|/|\\^|\\b(mod|div)\\b|::"
 			}]
 		},
 		"assignments": {
 			"patterns": [{
+				"name": "keyword.operator.arrow.potigol",
+				"match": "=>"
+			}, {
 				"name": "keyword.operator.assignment.potigol",
-				"match": "\\b(=|:=)\\b"
+				"match": ":=|=(?!=)"
 			}]
 		},
 		"comparison": {
 			"patterns": [{
 				"name": "keyword.operator.comparison.potigol",
-				"match": "\\b(<\\=|>\\=|\\=\\=|<|>|\\<\\>)\\b"
+				"match": "<=|>=|==|<>|<|>"
 			}]
 		},
 
@@ -106,38 +123,40 @@
         		}]
 		},
 		"expressions": {
-    			"patterns": [
-        			{
-            			"include": "#keywords"
-        			},
-        			{
-            			"include": "#functions"
-        			},
-        			{
-            			"include": "#constants"
-        			},
-        			{
-            			"include": "#logical"
-        			},
-        			{
-            			"include": "#arithmetic"
-        			},
-        			{
-            			"include": "#assignments"
-        			},
-        			{
-            			"include": "#comparison"
-        			},
-        			{
-            			"name": "variable.other.potigol",
-            			"match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
-        			},
-        			{
-            			"name": "constant.numeric.potigol",
-            			"match": "\\b\\d+\\b"
-        			}
-    			]
-			}
+			"patterns": [
+				{
+					"include": "#characters"
+				},
+				{
+					"include": "#keywords"
+				},
+				{
+					"include": "#functions"
+				},
+				{
+					"include": "#constants"
+				},
+				{
+					"include": "#logical"
+				},
+				{
+					"include": "#arithmetic"
+				},
+				{
+					"include": "#assignments"
+				},
+				{
+					"include": "#comparison"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"name": "variable.other.potigol",
+					"match": "\\b[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*\\b"
+				}
+			]
+		}
 	},
 	"scopeName": "source.potigol"
 }
